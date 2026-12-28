@@ -43,5 +43,23 @@ const portfolioData = [
     "link": "",
     "slides": [],
     "demo": false
+  },
+  {
+    "title": "Vexor VPN",
+    "english": "Vexor VPN",
+    "slug": "vexor-vpn",
+    "categories": [
+      1
+    ],
+    "featured": false,
+    "description": "Разработка логотипа и фирменной айдентики, для запуска VPN-сервиса ",
+    "translation": "Logo and brand identity design for the launch of a VPN service",
+    "slides": [
+      "photo-be9d9845d9b846cd8185b2822abc9c72.webp",
+      "photo-113c2008e36142ddb958898045290a1b.webp",
+      "photo-d26d8727879942b5a250c6d2f6c2a0cc.webp"
+    ],
+    "demo": false,
+    "link": ""
   }
 ];
