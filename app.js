@@ -18,7 +18,7 @@ const slugs=portfolioData.map((p,i)=>/^[a-z0-9-]+$/.test(p.slug)?p.slug:'item-'+
 const featured=portfolioData.flatMap((p,i)=>p.featured?[i]:[]).slice(0,3)
 const projects=portfolioData.map(p=>[p.title,p.categories,p.description,p.translation,
  /^https:\/\/www\.behance\.net\/gallery\/[0-9]+(?:\/[a-zA-Z0-9_%.-]+)?$/.test(p.link)?p.link:''])
-const images=i=>portfolioData[i].slides.filter(name=>/^[a-z0-9_-]+\.(webp|png|jpe?g)$/i.test(name))
+const images=i=>portfolioData[i].slides.filter(name=>/^[a-z0-9_-]+\.(webp|png|jpe?g)$/i.test(name)).map(name=>typeof draft==="object"&&draft.urls[name]||name)
 const page=$('#page'),tg='https://t.me/senwatashi',mail='kostyachigintsev@yandex.ru'
 const order=[...featured,...projects.map((_,i)=>i).filter(i=>!featured.includes(i))]
 const skills=()=>tr(

@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Проекты · Редактор портфолио</title><link rel="stylesheet" href="admin.css">
+<header><strong>Портфолио</strong><small id="msg" role="status">Открыта версия сайта</small><button id="reset">Сбросить черновик</button><button id="preview">Предпросмотр</button><button class="primary" id="save">Подготовить файлы ↗</button></header>
+<main><aside><section><h1>Проекты</h1><button id="add">＋ Добавить</button></section>
+<p>★ На главной · <span id="total"></span></p><nav id="list"></nav></aside>
+<article><h2 id="heading"></h2><section id="settings"><label><input type="checkbox" id="star"> В избранном</label><label><input type="checkbox" id="demo"> Демопроект</label><button id="drop">Удалить</button></section>
+<div id="fields"></div><h3>Категории</h3><section id="cats"></section>
+<h3>Слайды</h3><p>Первый слайд станет обложкой. Рекомендуемый формат 4∶3</p><div id="pics"></div>
+<label class="upload">Добавьте изображения или перетащите их сюда<input type="file" multiple accept="image/png,image/jpeg,image/webp" id="upload"></label>
+<p>Черновик хранится в этом браузере. Публиковать изменения может только владелец репозитория или редактор с правом записи</p></article></main>
+<dialog id="view"><button class="close">Закрыть ×</button><iframe title="Предпросмотр портфолио"></iframe></dialog>
+<dialog id="publish"><button class="close">Закрыть ×</button><h2>Публикация</h2>
+<p>1. Скачайте файлы ниже в пустую папку. Проверьте, что браузер сохранил точные имена без «(1)»</p>
+<div id="downloads"></div><p>2. Откройте GitHub под аккаунтом chigintsev и перенесите все эти файлы в окно загрузки</p>
+<a class="primary" href="https://github.com/chigintsev/chigintsev.github.io/upload/main" target="_blank" rel="noreferrer">Загрузить на GitHub ↗</a>
+<p>3. Нажмите <b>Commit changes</b> для ветки main. Дождитесь обновления <a href="/" target="_blank" rel="noopener">сайта</a></p>
+<small>Старые изображения останутся в репозитории. Не загружайте конфиденциальные материалы</small></dialog>
+<script src="projects.js?v=30"></script><script src="admin.js"></script></html>
