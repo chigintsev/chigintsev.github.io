@@ -18,6 +18,7 @@ function change(){
 }
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
 function start(){
+ statusText('На сайте проектов: '+portfolioData.length)
  const req=indexedDB.open('portfolio-editor',1)
  req.onupgradeneeded=()=>req.result.createObjectStore('drafts')
  req.onerror=()=>{statusText('Без автосохранения');draw()}
@@ -94,6 +95,7 @@ const file=()=>new Blob(['const portfolioData = ',JSON.stringify(data,null,2),';
 const downloadURLs=[]
 el('save').onclick=()=>{
  if(!valid())return
+ el('result').textContent=''
  const box=el('downloads');box.replaceChildren()
  downloadURLs.splice(0).forEach(u=>URL.revokeObjectURL(u))
  const files=[['projects.js',file()],...used().map(n=>[n,photos.get(n)])]
@@ -124,3 +126,25 @@ el('preview').onclick=()=>{
 }
 el('view').onclose=()=>{frame.removeAttribute('src');previewSnapshot=null}
 start()
+
+el('verify').onclick=async()=>{
+ const result=el('result')
+ result.textContent='Проверяю опубликованный каталог…'
+ try{
+  const response=await fetch('projects.js?rev='+Date.now(),{cache:'no-store'})
+  if(!response.ok)throw Error()
+  const raw=await response.text()
+  const rows=JSON.parse(raw.slice(raw.indexOf('['),raw.lastIndexOf(']')+1))
+  if(JSON.stringify(rows)!==JSON.stringify(data)){
+    result.textContent='На сайте проектов: '+rows.length+'. Каталог пока отличается от черновика. Проверьте, что загрузили projects.js без переименования, и повторите проверку после сборки GitHub Pages'
+    return
+  }
+  const missing=[]
+  for(const name of new Set(rows.flatMap(p=>p.slides))){
+   if(!/^photo-[0-9a-f]+[.](webp|png)$/.test(name))continue
+   const img=await fetch(name+'?rev='+Date.now(),{method:'HEAD',cache:'no-store'})
+   if(!img.ok)missing.push(name)
+  }
+  result.textContent=missing.length?'Не найдены изображения: '+missing.join(', '):'Опубликовано. Каталог совпадает с черновиком. Проектов: '+rows.length
+ }catch{result.textContent='Не удалось проверить сайт. Повторите проверку позже'}
+}

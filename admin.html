@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Проекты · Редактор портфолио</title><link rel="stylesheet" href="admin.css">
-<header><strong>Портфолио</strong><small id="msg" role="status">Открыта версия сайта</small><button id="reset">Сбросить черновик</button><button id="preview">Предпросмотр</button><button class="primary" id="save">Подготовить файлы ↗</button></header>
+<header><strong>Портфолио</strong><small id="msg" role="status">Загружаю каталог…</small><button id="reset">Сбросить черновик</button><button id="preview">Предпросмотр</button><button class="primary" id="save">Подготовить файлы ↗</button></header>
 <main><aside><section><h1>Проекты</h1><button id="add">＋ Добавить</button></section>
 <p>★ На главной · <span id="total"></span></p><nav id="list"></nav></aside>
 <article><h2 id="heading"></h2><section id="settings"><label><input type="checkbox" id="star"> В избранном</label><label><input type="checkbox" id="demo"> Демопроект</label><button id="drop">Удалить</button></section>
@@ -14,6 +14,6 @@
 <p>1. Скачайте файлы ниже в пустую папку. Проверьте, что браузер сохранил точные имена без «(1)»</p>
 <div id="downloads"></div><p>2. Откройте GitHub под аккаунтом chigintsev и перенесите все эти файлы в окно загрузки</p>
 <a class="primary" href="https://github.com/chigintsev/chigintsev.github.io/upload/main" target="_blank" rel="noreferrer">Загрузить на GitHub ↗</a>
-<p>3. Нажмите <b>Commit changes</b> для ветки main. Дождитесь обновления <a href="/" target="_blank" rel="noopener">сайта</a></p>
+<p>3. Нажмите <b>Commit changes</b> для ветки main. Дождитесь обновления <a href="/" target="_blank" rel="noopener">сайта</a>, затем вернитесь сюда и проверьте публикацию</p><button id="verify">Проверить публикацию</button><p id="result" role="status"></p>
 <small>Старые изображения останутся в репозитории. Не загружайте конфиденциальные материалы</small></dialog>
-<script src="projects.js?v=30"></script><script src="admin.js"></script></html>
+<script data-panel="yes" src="catalog-loader.js?v=32"></script></html>
