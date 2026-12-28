@@ -148,3 +148,8 @@ ul.tagList>li{margin:0;padding:8px 14px;border-radius:100px;background:color-mix
 .viewer .controls{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .viewer .slideNav{display:flex;align-items:center;gap:12px}
 .viewer .slideNav:empty,.viewer .controls:has(.slideNav:empty):not(:has(a)){display:none}
+.viewer .blankSlide img{width:100%;height:100%;object-fit:contain;min-height:0}
+.viewer .blankSlide{grid-template-rows:minmax(0,1fr);overflow:hidden}
+.cover span{max-width:90%;overflow-wrap:anywhere}
+.endline{flex-wrap:wrap;gap:0 16px}
+.paper p a{text-decoration:underline;overflow-wrap:anywhere}

@@ -13,23 +13,12 @@ const paths=[
 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
 'M20 12H4m7 7-7-7 7-7']
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
-const projects=[
-['B-ZONE',[1,2,3,4],'Айдентика, сайт и оформление линейки игровых комплектующих.','Brand identity, website and graphics for gaming components.','https://www.behance.net/gallery/248011335/B-ZONE'],
-['QCOLD',[1],'Логотип и фирменная палитра.','Logo and brand palette.'],
-['Vexor',[1,3],'Визуальный стиль и иконка приложения Vexor VPN.','Visual identity and app icon for Vexor VPN.'],
-['Нунчаки',[5],'Визуальная концепция парфюма.','Fragrance visual concept.']]
-projects.push(
- ['Forma',[1],'Визитки и фирменный стиль','Business cards and identity'],
- ['Alto',[2],'Мобильное приложение для путешествий','Travel app'],
- ['Matchday',[3],'Афиша футбольного матча','Football poster'],
- ['Wave',[4],'Наушники для маркетплейса','Headphone listing'],
- ['Chrome',[5],'Эксперимент с материалами','Material study'],
- ['Buro',[1],'Фирменная полиграфия','Stationery'],
- ['Loop',[1],'Знак и мерч','Logo and merchandise'],
- ['Shift',[1],'Айдентика и вывеска','Identity and signage'],
- ['Nola',[1],'Фирменный стиль косметики','Skincare identity'])
-const slugs=['b-zone','qcold','vexor','nunchaki','forma','alto','matchday','wave','chrome','buro','loop','shift','nola']
-const featured=[0,1,3]
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const slugs=portfolioData.map((p,i)=>/^[a-z0-9-]+$/.test(p.slug)?p.slug:'item-'+i)
+const featured=portfolioData.flatMap((p,i)=>p.featured?[i]:[]).slice(0,3)
+const projects=portfolioData.map(p=>[p.title,p.categories,p.description,p.translation,
+ /^https:\/\/www\.behance\.net\/gallery\/[0-9]+(?:\/[a-zA-Z0-9_%.-]+)?$/.test(p.link)?p.link:''])
+const images=i=>portfolioData[i].slides.filter(name=>/^[a-z0-9_-]+\.(webp|png|jpe?g)$/i.test(name))
 const page=$('#page'),tg='https://t.me/senwatashi',mail='kostyachigintsev@yandex.ru'
 const order=[...featured,...projects.map((_,i)=>i).filter(i=>!featured.includes(i))]
 const skills=()=>tr(
@@ -37,21 +26,21 @@ const skills=()=>tr(
  ['Brand identity','UI/UX design','Visual communication','Advertising graphics','Packaging design','Infographics'])
 const toolsList=()=>['Figma','Adobe Photoshop','Adobe Illustrator',tr('AI-инструменты','AI tools')]
 const tags=items=>`<ul class="tagList">${items.map(item=>`<li>${item}</li>`).join('')}</ul>`
-const title=i=>tr('Проект ','Project ')+(order.indexOf(i)+1)
-const blurb=i=>projects[i][en?3:2].replace(/\.$/,'')
-const write=()=>`<a class="primary" href="${tg}" target="_blank">${tr('Написать в Telegram','Message on Telegram')} ${icon(7)}</a>`
-const all=()=>`<a class="primary" data-all href="?category=all#works">${tr('Все проекты','All projects')} ${icon(6)}</a>`
+const title=i=>escapeText(tr(portfolioData[i].title,portfolioData[i].english))
+const blurb=i=>escapeText(projects[i][en?3:2])
+const write=()=>`<a class="primary" href="${tg}" target="_blank" rel="noopener noreferrer">${tr('Написать в Telegram','Message on Telegram')} ${icon(7)}</a>`
+const all=()=>`<a class="primary" data-all href="#projects">${tr('Все проекты','All projects')} ${icon(6)}</a>`
 const settings=()=>`<footer><button id="lang">${en?'EN':'RU'}</button><button id="theme"></button></footer>`
 const cv=()=>`<button data-cv>${tr('Резюме','Résumé')}</button>`
 function cover(i){
- return `<a class="cover" href="?project=${slugs[i]}" data-id="${i}" aria-label="${title(i)} · ${blurb(i)}"><span>${title(i)} ${icon(7)}</span></a>`
+ return `<a class="cover" href="#project/${slugs[i]}" data-id="${i}" aria-label="${title(i)} · ${blurb(i)}">${images(i)[0]?`<img loading="lazy" src="${images(i)[0]}" alt="">`: ""}<span>${title(i)} ${icon(7)}</span></a>`
 }
 function home(){
  const labels=tr(['Все','Айдентика и брендинг','UI/UX','Промо и соцсети','Карточки товаров','Другие проекты'],['All','Brand identity','UI/UX','Social & promo','Product listings','Other projects'])
  const b=bios[+en]
  page.innerHTML=`<div class="mast">
- <a class="send" href="${tg}" target="_blank" rel="noopener">Telegram ${icon(7)}</a>
- <div class="sections" role="navigation" aria-label="${tr('Разделы','Navigation')}"><a data-all href="?category=all#works">${tr('Все проекты','All projects')}</a><a href="#about">${tr('Обо мне','About')}</a><a href="#contacts">${tr('Контакты','Contact')}</a></div>${settings()}</div>
+ <a class="send" href="${tg}" target="_blank" rel="noopener noreferrer">Telegram ${icon(7)}</a>
+ <div class="sections" role="navigation" aria-label="${tr('Разделы','Navigation')}"><a data-all href="#projects">${tr('Все проекты','All projects')}</a><a href="#about">${tr('Обо мне','About')}</a><a href="#contacts">${tr('Контакты','Contact')}</a></div>${settings()}</div>
  <div id="welcome">
  <img class="portrait" src="ava.png?v=19" width="96" height="96" alt="">
  <h1>${b.title}</h1>
@@ -79,9 +68,9 @@ function home(){
  <div class="career"><h2>${b.work}</h2>${b.jobs.map(([d,n,r],i)=>`<div><strong>${n}</strong><span>${i===2?tr('Проектная работа','Project-based work'):r}</span><small>${d}</small></div>`).join('')}</div></div></div>
  <div id="contacts"><div class="reach"><h2>${tr('Контакты','Contact')}</h2>
  <p>${tr('Открыт к предложениям о работе и проектному сотрудничеству','Open to job offers and freelance projects')}</p></div><div class="contactLinks">
- <a class="handle" target="_blank" href="${tg}">Telegram · @senwatashi ${icon(7)}</a>
+ <a class="handle" target="_blank" rel="noopener noreferrer" href="${tg}">Telegram · @senwatashi ${icon(7)}</a>
  <div class="address"><a href="mailto:${mail}">${mail}</a><button id="copy" aria-label="${tr('Скопировать почту','Copy email')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5Q16 3 13 3H6Q3 3 3 6V13Q3 16 5 16"/></svg></button></div><small role="status"></small></div>
- <div class="endline"><span>${b.title}</span><a href="#welcome">${tr('Наверх','Top')} ↑</a></div></div>`
+ <div class="endline"><span>${b.title}</span><a href="#privacy">${tr("Конфиденциальность","Privacy")}</a><a href="#welcome">${tr('Наверх','Top')} ↑</a></div></div>`
  const tabs=[...page.querySelectorAll('.switcher button')]
  function selectTab(active){
   for(const tab of tabs){
@@ -103,7 +92,20 @@ function home(){
  $('#copy').onclick=async()=>{const s=$('.contactLinks small');try{await navigator.clipboard.writeText(mail);s.textContent=tr('Адрес скопирован','Copied')}catch{s.textContent=mail}setTimeout(()=>s.textContent='',2400)}
 }
 const keys=['all','branding','ui-ux','promo','products','other']
-const currentFilter=()=>Math.max(0,keys.indexOf(new URLSearchParams(location.search).get('category')))
+const route=i=>i<0?'#works':i?'#projects/'+keys[i]:'#projects'
+const overlayHash=k=>['resume','privacy'].includes(k)?'#'+k:'#project/'+k
+function category(){
+ const hash=history.state?.background||location.hash
+ if(hash==='#projects')return 0
+ return hash.startsWith('#projects/')?keys.indexOf(hash.slice(10)):-1
+}
+function migrate(){
+ const q=new URLSearchParams(location.search)
+ if(!q.has('category')&&!q.has('project'))return
+ const k=q.get('project'),i=q.has('category')?Math.max(0,keys.indexOf(q.get('category'))):-1
+ const valid=slugs.includes(k)||k==='resume'
+ history.replaceState(valid?{background:route(i)}:null,'',location.pathname+(valid?overlayHash(k):route(i)))
+}
 function revealCategory(){
  const menu=$('#categories'),active=menu.querySelector('[aria-pressed=true]')
  if(menu.hidden||!active||menu.scrollWidth<=menu.clientWidth)return
@@ -112,9 +114,10 @@ function revealCategory(){
   menu.scrollLeft+=rect.left-bounds.left-(menu.clientWidth-rect.width)/2
 }
 function updateGallery(){
- const expanded=new URLSearchParams(location.search).has('category')
- filter=currentFilter()
+ const expanded=category()>=0
+ filter=Math.max(0,category())
  const toggle=$('#moreWorks')
+ toggle.hidden=!expanded&&projects.length<=featured.length
  $('#works').classList.toggle('expanded',expanded)
  $('.workHead h2').textContent=expanded?tr('Все проекты','All projects'):tr('Избранные проекты','Selected projects')
  $('.fold').hidden=$('#categories').hidden=!expanded
@@ -124,7 +127,7 @@ function updateGallery(){
  page.querySelectorAll('.cover').forEach(card=>{
   const i=Number(card.dataset.id)
   card.hidden=expanded?!!filter&&!projects[i][1].includes(filter):!featured.includes(i)
-  card.href=(expanded?'?category='+keys[filter]+'&':'?')+'project='+slugs[i]+'#works'
+  card.href=overlayHash(slugs[i])
  })
  revealCategory()
 }
@@ -134,11 +137,7 @@ function changeGallery(index,action){
  const anchor=bottom?$('#moreWorks'):grid
  const previousTop=anchor.getBoundingClientRect().top
  works.classList.toggle('just-folded',index<0)
- const url=new URL(location.href)
- if(index<0)url.searchParams.delete('category')
- else url.searchParams.set('category',keys[index])
- url.hash='works'
- if(url.href!==location.href)history.pushState(null,'',url)
+ if(location.hash!==route(index))history.pushState(null,'',route(index))
  updateGallery()
  if(bottom){
   // Keep the replacement button and the section below it at the same screen position.
@@ -155,7 +154,7 @@ function changeGallery(index,action){
   const shift=grid.getBoundingClientRect().top-previousTop
   if(shift)window.scrollBy({top:shift,behavior:'instant'})
   const firstNew=grid.children[featured.length]
-  if($('#moreWorks').matches(':focus-visible'))firstNew.focus({preventScroll:true})
+  if($('#moreWorks').matches(':focus-visible'))firstNew?.focus({preventScroll:true})
   else $('#moreWorks').blur()
   return
  }
@@ -203,6 +202,7 @@ function render(){
  $('#theme').onclick=()=>{localStorage.mode=document.documentElement.classList.contains('dark')?'light':'dark';theme()}
  $('#lang').onclick=()=>{en=!en;localStorage.locale=en?'en':'ru';render();$('#lang').focus({preventScroll:true})}
  $('#closeBtn').ariaLabel=tr('Закрыть','Close')
+ $('a[href="#privacy"]').onclick=e=>{e.preventDefault();show('privacy',e.currentTarget)}
  page.querySelectorAll('[data-cv]').forEach(btn=>btn.onclick=()=>show('resume',btn))
  page.querySelectorAll('[data-id]').forEach(a=>a.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return
@@ -213,18 +213,21 @@ scheme.onchange=theme
 let opener
 function show(key,el){
  opener=el
- const url=new URL(location.href)
- url.searchParams.set('project',key)
- history.pushState({overlay:true},'',url)
+ history.pushState({overlay:true,background:location.hash||'#welcome'},'',overlayHash(key))
  sync()
 }
 function dismiss(){
  if(history.state?.overlay){history.back();return}
- const u=new URL(location.href);u.searchParams.delete('project')
- history.replaceState(null,'',u);sync()
+ const dest=history.state?.background||(location.hash==='#privacy'?'#contacts':location.hash==='#resume'?'#about':'#projects')
+ history.replaceState(null,'',dest);updateGallery();sync();scrollRoute()
+}
+function scrollRoute(){
+ const target=category()>=0?'works':location.hash.slice(1)
+ if(['works','about','contacts','welcome'].includes(target))document.getElementById(target)?.scrollIntoView({behavior:'instant'})
 }
 function sync(){
- const key=new URLSearchParams(location.search).get('project')
+ const hash=location.hash.slice(1)
+ const key=hash.startsWith('project/')?hash.slice(8):['privacy','resume'].includes(hash)?hash:null
  if(dialog.open)dialog.close()
  if(!key){
  if(opener?.isConnected)opener.focus({preventScroll:true})
@@ -232,14 +235,28 @@ function sync(){
  return
  }
  project=slugs.indexOf(key)
- if(key==='resume')resume()
+ if(key==='privacy'){
+ dialog.onkeydown=null;dialog.className='cv'
+ article.innerHTML='<div class="paper"><h2>'+tr('Конфиденциальность','Privacy')+'</h2>'+tr([
+ 'На сайте нет форм заявок, рекламных пикселей и счётчиков аналитики. Выбранные язык и тема сохраняются в браузере, пока вы не очистите данные сайта',
+ 'Сайт размещён на GitHub Pages. GitHub записывает IP-адреса посетителей для обеспечения безопасности. Подробнее в <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">политике GitHub</a>',
+ 'Ссылки на Telegram и Behance открывают сторонние сервисы. Кнопка копирования записывает в буфер обмена только мой адрес почты',
+ 'По вопросам обработки данных и удаления переписки можно написать мне: Константин Чигинцев, '
+ ],[
+ 'This site has no enquiry forms, tracking pixels or analytics. Your language and theme preferences stay in your browser until you clear site data',
+ 'GitHub Pages hosts this site. GitHub logs visitor IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>',
+ 'Telegram and Behance links open external services. The copy button only writes my email address to your clipboard',
+ 'For privacy questions or to request deletion of correspondence, contact Konstantin Chigintsev at '
+ ]).map((t,i)=>'<p>'+t+(i===3?'<a href="mailto:'+mail+'">'+mail+'</a>':'')+'</p>').join('')+'</div>'
+ }
+ else if(key==='resume')resume()
  else if(project>=0)viewer()
  else return
  dialog.setAttribute('aria-label',article.querySelector('h2').textContent)
  dialog.scrollTop=0;dialog.showModal();dialog.scrollTop=0
 }
 window.addEventListener('popstate',()=>{
- if(!dialog.open)updateGallery()
+ if(!dialog.open && !history.state?.overlay)updateGallery()
  sync()
 })
 dialog.oncancel=e=>{e.preventDefault();dismiss()}
@@ -250,24 +267,25 @@ dialog.onclick=e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()
 }
 function viewer(){
- const i=project,p=projects[i]
+ const i=project,p=projects[i],pics=images(i),count=pics.length||(portfolioData[i].demo?1:2)
  slide=0;dialog.className='viewer'
- article.innerHTML=`<div class="blankSlide" aria-hidden="true">${i<4?tr('Слайд 1','Slide 1'):''}</div><div class="info"><h2>${title(i)}</h2>${i===0?'':'<p>'+blurb(i)+'</p>'}
- ${i>=4?'<small>'+tr('Демо для проверки каталога','Catalog demo')+'</small>':''}
- ${i===0?'<p>'+tr('Разработал логотип и брендбук, спроектировал интернет-магазин и мобильную версию. Для линейки SSD подготовил упаковку и карточки с характеристиками','I designed the logo, brand guidelines and online store for desktop and mobile. For the SSD range I created packaging and product listings')+'</p>':''}
- <div class="controls"><div class="slideNav">${i<4?`<button aria-label="${tr('Назад','Previous')}">${icon(12)}</button><span aria-live="polite">1 / 2</span><button aria-label="${tr('Вперёд','Next')}">${icon(6)}</button>`:''}</div>${p[4]?`<a href="${p[4]}" target="_blank" rel="noopener noreferrer">${tr('Кейс на Behance','Behance case study')} ${icon(7)}</a>`:''}</div></div>`
+ article.innerHTML=`<div class="blankSlide" aria-hidden="true">${count>1?tr('Слайд 1','Slide 1'):''}</div><div class="info"><h2>${title(i)}</h2>${'<p>'+blurb(i)+'</p>'}
+ ${portfolioData[i].demo?'<small>'+tr('Демо для проверки каталога','Catalog demo')+'</small>':''}
+ <div class="controls"><div class="slideNav">${count>1?`<button aria-label="${tr('Назад','Previous')}">${icon(12)}</button><span aria-live="polite">1 / ${count}</span><button aria-label="${tr('Вперёд','Next')}">${icon(6)}</button>`:''}</div>${p[4]?`<a href="${p[4]}" target="_blank" rel="noopener noreferrer">${tr('Кейс на Behance','Behance case study')} ${icon(7)}</a>`:''}</div></div>`
  const img=article.querySelector('.blankSlide')
  let x
- function advance(){
-  if(i>=4)return
-  slide=1-slide
-  img.textContent=tr('Слайд ','Slide ')+(slide+1)
-  $('.controls span').textContent=(slide+1)+' / 2'
+ function advance(delta){
+  slide=(slide+delta+count)%count
+  if(pics.length){
+   const image=new Image();image.alt=title(i);image.src=pics[slide];img.replaceChildren(image);img.removeAttribute('aria-hidden')
+  }else img.textContent=count>1?tr('Слайд ','Slide ')+(slide+1):''
+  if(count>1)$('.controls span').textContent=(slide+1)+' / '+count
  }
- article.querySelectorAll('button').forEach(btn=>btn.onclick=advance)
+ advance(0)
+ article.querySelectorAll('button').forEach((btn,n)=>btn.onclick=()=>advance(n?1:-1))
  img.ontouchstart=e=>x=e.touches[0].clientX
- img.ontouchend=e=>{if(Math.abs(e.changedTouches[0].clientX-x)>55)advance()}
- dialog.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))advance()}
+ img.ontouchend=e=>{const d=x-e.changedTouches[0].clientX;if(Math.abs(d)>55)advance(Math.sign(d))}
+ dialog.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))advance(e.key==='ArrowRight'?1:-1)}
 }
 function resume(){
  dialog.onkeydown=null;dialog.className='cv'
@@ -281,7 +299,7 @@ function resume(){
  ${groups[i].map(([start,label],j)=>`<h4>${label}</h4><ul>${items.slice(start,groups[i][j+1]?.[0]).map(s=>'<li>'+s+'</li>').join('')}</ul>`).join('')}</div></details>`).join('')}
  <h3>${b.skills}</h3>${tags([...skills(),...tr(['Типографика','Обработка фотографий','Генеративная графика'],['Typography','Photo editing','Generative graphics'])])}${tags(toolsList())}<h3>${b.education}</h3>${b.studies.map(s=>'<p>'+s+'</p>').join('')}<small>${b.languages}</small></div>`
 }
-render();sync()
+migrate();render();sync();if(!dialog.open&&(category()>=0||location.hash==='#works'))scrollRoute()
 document.fonts.ready.then(revealCategory)
 window.addEventListener('pageshow',event=>{
  if(!event.persisted)return
