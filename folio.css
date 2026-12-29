@@ -153,3 +153,10 @@ ul.tagList>li{margin:0;padding:8px 14px;border-radius:100px;background:color-mix
 .cover span{max-width:90%;overflow-wrap:anywhere}
 .endline{flex-wrap:wrap;gap:0 16px}
 .paper p a{text-decoration:underline;overflow-wrap:anywhere}
+
+.folio .endline>span{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.folio .endline>span::before{content:"";width:28px;height:28px;background:currentColor;-webkit-mask:url(mark.svg) center/contain no-repeat;mask:url(mark.svg) center/contain no-repeat}
+@media(max-width:600px){
+ .folio .endline>span{width:100%;gap:8px}
+ .folio .endline>span::before{width:24px;height:24px}
+}
