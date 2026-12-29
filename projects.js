@@ -61,5 +61,25 @@ const portfolioData = [
     ],
     "demo": false,
     "link": ""
+  },
+  {
+    "title": "SSD Landing",
+    "english": "SSD Landing",
+    "slug": "ssd-landing",
+    "categories": [
+      5,
+      2
+    ],
+    "featured": false,
+    "description": "Дизайн лендинга для запуска первого собственного продукта B-ZONE с адаптацией под мобильные устройства",
+    "translation": "Landing page design for the launch of B-ZONE’s first proprietary product, including mobile adaptation",
+    "slides": [
+      "photo-8a90a3237bb84ab38903e186cfe94ee9.webp",
+      "photo-1b53471b5e1c4540a8c0d80cbf118fb1.webp",
+      "photo-ed232173d24f45d3b3f2313c3ed218f9.webp",
+      "photo-df5d125636ac453ea7fb1827e0ca3d62.webp"
+    ],
+    "demo": false,
+    "link": ""
   }
 ];
