@@ -1,19 +1,23 @@
 const portfolioData = [
   {
-    "slug": "b-zone",
-    "title": "Проект 1",
-    "english": "Project 1",
+    "slug": "rival",
+    "title": "Rival",
+    "english": "Rival",
     "categories": [
       1,
-      2,
-      3,
-      4
+      2
     ],
-    "description": "Разработал логотип и брендбук, спроектировал интернет-магазин и мобильную версию. Для линейки SSD подготовил упаковку и карточки с характеристиками",
-    "translation": "I designed the logo, brand guidelines and online store for desktop and mobile. For the SSD range I created packaging and product listings",
+    "description": "Концепция бренда и мобильного приложения RIVAL, которое переносит игровые механики в уличный баскетбол",
+    "translation": "Brand and mobile app concept for RIVAL, bringing game mechanics to real-world street basketball",
     "featured": true,
-    "link": "https://www.behance.net/gallery/248011335/B-ZONE",
-    "slides": [],
+    "link": "https://www.behance.net/gallery/257483627/RIVAL",
+    "slides": [
+      "photo-9f562b2039bf4cebbf376e96688e4cb6.webp",
+      "photo-bc8409992a3e45e888e9c77940cab184.webp",
+      "photo-07da39a9af9b4a06b06e604eb41af6ec.webp",
+      "photo-478f557de30d4856ad71b21db6af9a3e.webp",
+      "photo-03b2d7db32b74f2da3cb4a72fcc9a344.webp"
+    ],
     "demo": false
   },
   {
