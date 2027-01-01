@@ -45,20 +45,6 @@ const portfolioData = [
     "demo": false
   },
   {
-    "slug": "nunchaki",
-    "title": "Проект 3",
-    "english": "Project 3",
-    "categories": [
-      5
-    ],
-    "description": "Визуальная концепция парфюма",
-    "translation": "Fragrance visual concept",
-    "featured": true,
-    "link": "",
-    "slides": [],
-    "demo": false
-  },
-  {
     "title": "Vexor VPN",
     "english": "Vexor VPN",
     "slug": "vexor-vpn",
@@ -84,7 +70,7 @@ const portfolioData = [
       5,
       2
     ],
-    "featured": false,
+    "featured": true,
     "description": "Дизайн лендинга для запуска первого собственного продукта B-ZONE с адаптацией под мобильные устройства",
     "translation": "Landing page design for the launch of B-ZONE’s first proprietary product, including mobile adaptation",
     "slides": [
@@ -111,6 +97,25 @@ const portfolioData = [
       "photo-92cd85d620d74b32ac2d0fb1bbe0dba7.webp",
       "photo-8be637604f6f4a82b03e5c85b030f610.webp",
       "photo-c80f7b75c93b4df78b1431eed4429297.webp"
+    ],
+    "demo": false,
+    "link": ""
+  },
+  {
+    "title": "Нунчаки",
+    "english": "Nunchaki",
+    "slug": "nunchaki",
+    "categories": [
+      5,
+      1
+    ],
+    "featured": false,
+    "description": "Разработка логотипа и визиток для запуска магазина парфюмерии\n",
+    "translation": "Logo and business card design for the launch of a perfume store",
+    "slides": [
+      "photo-49bf57bef63a4688b1aee11aa480b95b.webp",
+      "photo-55e8bae741a2474d8bd9b20c5149d226.webp",
+      "photo-69dfe233d9674e19aa77151b8159e57c.webp"
     ],
     "demo": false,
     "link": ""
