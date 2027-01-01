@@ -85,5 +85,24 @@ const portfolioData = [
     ],
     "demo": false,
     "link": ""
+  },
+  {
+    "title": "VIVRN1",
+    "english": "VIVRN1",
+    "slug": "vivrn1",
+    "categories": [
+      1
+    ],
+    "featured": false,
+    "description": "Логотип для бренда компьютерных комплектующих VIVRN1. Агрессивный силуэт виверны, динамичные формы и кислотные цвета",
+    "translation": "Logo design for VIVRN1, a PC hardware brand. An aggressive wyvern silhouette, dynamic shapes and neon colors",
+    "slides": [
+      "photo-1799a42e44864e278571ced0ae4cc75a.webp",
+      "photo-92cd85d620d74b32ac2d0fb1bbe0dba7.webp",
+      "photo-8be637604f6f4a82b03e5c85b030f610.webp",
+      "photo-c80f7b75c93b4df78b1431eed4429297.webp"
+    ],
+    "demo": false,
+    "link": ""
   }
 ];
