@@ -38,7 +38,7 @@ function paint(){
     const shade=veil*(.45+.55*smooth(-f/.11))+glow
     const safe=smooth((.48-x)/.36)*(1-(narrow?.88:.78)*smooth((y-.20)/.22)*smooth((.87-y)/.21)*smooth(x/(narrow?.15:.26)))
     const k=(j*w+(side?w-1-i:i))*4
-    data[k]=dark?246:86;data[k+1]=dark?248:92;data[k+2]=dark?255:110
+    data[k]=data[k+1]=data[k+2]=dark?248:92
     data[k+3]=min(255,shade*fade*safe*(dark?186:158))
    }
   }

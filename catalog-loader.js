@@ -1,7 +1,7 @@
 'use strict'
 {
  const editing=document.currentScript.dataset.panel==='yes'
- const entry=editing?'admin.js?v=32':'app.js?v=32'
+ const entry=editing?'admin.js?v=32':'app.js?v=36'
  const locked=editing?document.querySelectorAll('header button,main button,main input'):[]
  for(const control of locked)control.disabled=true
  function fail(){

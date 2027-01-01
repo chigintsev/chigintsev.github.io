@@ -269,23 +269,49 @@ dialog.onclick=e=>{
 function viewer(){
  const i=project,p=projects[i],pics=images(i),count=pics.length||(portfolioData[i].demo?1:2)
  slide=0;dialog.className='viewer'
- article.innerHTML=`<div class="blankSlide" aria-hidden="true">${count>1?tr('Слайд 1','Slide 1'):''}</div><div class="info"><h2>${title(i)}</h2>${'<p>'+blurb(i)+'</p>'}
+ const label=n=>tr('Слайд ','Slide ')+(n+1)
+ article.innerHTML=`<div class="reel"><div class="slides" role="region" aria-label="${tr('Галерея','Gallery')}"></div>
+ ${count>1?`<div class="slideNav"><button aria-label="${tr('Назад','Previous')}">${icon(12)}</button><button aria-label="${tr('Вперёд','Next')}">${icon(6)}</button></div>`:''}</div>
+ ${count>1?'<div class="steps"></div>':''}
+ <div class="info"><h2>${title(i)}</h2><p>${blurb(i)}</p>
  ${portfolioData[i].demo?'<small>'+tr('Демо для проверки каталога','Catalog demo')+'</small>':''}
- <div class="controls"><div class="slideNav">${count>1?`<button aria-label="${tr('Назад','Previous')}">${icon(12)}</button><span aria-live="polite">1 / ${count}</span><button aria-label="${tr('Вперёд','Next')}">${icon(6)}</button>`:''}</div>${p[4]?`<a href="${p[4]}" target="_blank" rel="noopener noreferrer">${tr('Кейс на Behance','Behance case study')} ${icon(7)}</a>`:''}</div></div>`
- const img=article.querySelector('.blankSlide')
- let x
- function advance(delta){
-  slide=(slide+delta+count)%count
-  if(pics.length){
-   const image=new Image();image.alt=title(i);image.src=pics[slide];img.replaceChildren(image);img.removeAttribute('aria-hidden')
-  }else img.textContent=count>1?tr('Слайд ','Slide ')+(slide+1):''
-  if(count>1)$('.controls span').textContent=(slide+1)+' / '+count
+ ${p[4]?`<div class="controls"><a href="${p[4]}" target="_blank" rel="noopener noreferrer">${tr('Кейс на Behance','Behance case study')} ${icon(7)}</a></div>`:''}</div>`
+ const strip=article.querySelector('.slides'),steps=article.querySelector('.steps')
+ function go(n){
+  const target=(n+count)%count
+  strip.scrollTo({left:target*strip.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
- advance(0)
- article.querySelectorAll('button').forEach((btn,n)=>btn.onclick=()=>advance(n?1:-1))
- img.ontouchstart=e=>x=e.touches[0].clientX
- img.ontouchend=e=>{const d=x-e.changedTouches[0].clientX;if(Math.abs(d)>55)advance(Math.sign(d))}
- dialog.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))advance(e.key==='ArrowRight'?1:-1)}
+ for(let n=0;n<count;n++){
+  const item=document.createElement('div')
+  item.className='blankSlide'
+  if(pics.length){
+   const image=new Image()
+   image.alt=article.querySelector("h2").textContent+' · '+label(n)
+   image.draggable=false
+   if(n>1)image.loading='lazy'
+   image.src=pics[n];item.append(image)
+  }else item.textContent=count>1?label(n):''
+  strip.append(item)
+  if(steps){
+   const dot=document.createElement('button')
+   dot.ariaLabel=label(n)
+   dot.onclick=()=>go(n)
+   steps.append(dot)
+  }
+ }
+ dialog.onkeydown=null
+ if(!steps)return
+ const dots=[...steps.children]
+ function sync(){
+  slide=Math.max(0,Math.min(count-1,Math.round(strip.scrollLeft/(strip.clientWidth||1))))
+  dots.forEach((dot,n)=>dot.setAttribute('aria-current',String(n===slide)))
+ }
+ sync()
+ strip.onscroll=sync
+ article.querySelectorAll('.slideNav button').forEach((btn,n)=>btn.onclick=()=>go(slide+(n?1:-1)))
+ dialog.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(slide+(e.key==='ArrowRight'?1:-1))}
+ }
 }
 function resume(){
  dialog.onkeydown=null;dialog.className='cv'
