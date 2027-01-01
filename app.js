@@ -159,7 +159,9 @@ function changeGallery(index,action){
   return
  }
  if(action==='filter'){
-  if(works.getBoundingClientRect().top < -10)works.scrollIntoView({block:'start',behavior:'instant'})
+  const menu=$('#categories')
+  const offset=grid.getBoundingClientRect().top-$('.mast').getBoundingClientRect().bottom-menu.offsetHeight-parseFloat(getComputedStyle(menu).marginBottom)
+  if(offset<0)window.scrollBy({top:offset,behavior:'instant'})
   return
  }
  $('.workHead h2').focus({preventScroll:true})
