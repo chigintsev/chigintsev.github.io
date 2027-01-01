@@ -21,17 +21,27 @@ const portfolioData = [
     "demo": false
   },
   {
-    "slug": "qcold",
-    "title": "Проект 2",
-    "english": "Project 2",
+    "slug": "bzone",
+    "title": "B-ZONE",
+    "english": "B-ZONE",
     "categories": [
-      1
+      1,
+      2,
+      3
     ],
-    "description": "Логотип и фирменная палитра",
-    "translation": "Logo and brand palette",
+    "description": "Комплексная работа над брендом игровых компьютеров B-ZONE, от разработки айдентики и интернет-магазина до рекламных материалов и фирменной продукции",
+    "translation": "End-to-end design for B-ZONE, a gaming PC brand, from visual identity and e-commerce website to marketing materials and branded merchandise",
     "featured": true,
-    "link": "",
-    "slides": [],
+    "link": "https://www.behance.net/gallery/248011335/B-ZONE",
+    "slides": [
+      "photo-da784c1717e2414fb97d35d6dce9bf43.webp",
+      "photo-f9696d929048431083b4ef2e69abcd4f.webp",
+      "photo-41e8a55534164ca1b4ebe78afd9cda3a.webp",
+      "photo-3831b7988380497a8316f12ba1971900.webp",
+      "photo-305e96557638499aad0580fb9181a13c.webp",
+      "photo-d1eb05d1094c4a639fb1d5afef41c9e9.webp",
+      "photo-1f5530adf85b48448bc1e33d72c3fca7.webp"
+    ],
     "demo": false
   },
   {
