@@ -37,10 +37,6 @@ html{scroll-padding-top:var(--head)}
 .folio .address{margin-top:4px}
 .folio #copy{background:var(--soft)}
 .folio .endline{color:var(--muted)}
-@media(min-width:1000px) and (min-height:740px) and (prefers-reduced-motion:no-preference){
- html{scroll-snap-type:y proximity}
- #page.folio #welcome,#page.folio #works,#page.folio #about{scroll-snap-align:start}
-}
 @media(max-width:820px){
  :root{--head:62px}
  .mast{font-size:14px}
@@ -71,7 +67,7 @@ html{scroll-padding-top:var(--head)}
 .fold{min-height:44px;font-size:14px;color:var(--muted)}
 #categories{position:sticky;top:var(--head);z-index:3;display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:0 0 16px;overflow-x:auto;scrollbar-width:none;background:transparent}
 #categories[hidden]{display:none}
-#categories button{background:color-mix(in srgb,var(--bg) 72%,transparent) linear-gradient(var(--soft),var(--soft))}
+#categories button{background:color-mix(in srgb,var(--bg) 72%,var(--soft))}
 #categories button{min-height:44px;padding:0 16px;flex:none;white-space:nowrap;font-size:15px;letter-spacing:-.015em;border-radius:30px;outline-offset:-3px}
 #categories button:hover{background:color-mix(in srgb,var(--bg) 90%,var(--fg))}
 #moreWorks:hover{background:var(--line)}
@@ -215,4 +211,33 @@ dialog.viewer{width:min(96vw,1040px,max(640px,calc((100dvh - 226px)*1.3333)));ma
  .viewer .info h2{font-size:clamp(26px,2vw,36px)}
  .viewer .info p{font-size:clamp(16px,1.18vw,20px);margin:12px 0 0;line-height:1.55}
  .viewer .info .controls{margin-top:24px}
+}
+
+/* Keep text links stable while their underline fades in. */
+:is(.mast,.endline,.contactLinks,.paper,.viewer .controls,.cvbar) a:not(.primary){
+ text-decoration:underline 1px transparent;text-underline-offset:5px
+}
+.folio :is(a,button),dialog :is(a,button){
+ transition:transform .24s var(--ease),background-color .28s ease,color .24s ease,border-color .24s ease,text-decoration-color .24s ease,opacity .24s ease
+}
+.folio .cover{transition:transform .2s var(--ease),background-color .32s ease}
+.mast>*,.cover span,.cover span svg{transition:background-color .28s ease,transform .32s var(--ease)}
+.folio .address a,.paper .links a{min-width:0;overflow-wrap:anywhere}
+.folio #copy{flex-shrink:0}
+@media(hover:hover) and (pointer:fine){
+ :is(.mast,.endline,.contactLinks,.paper,.viewer .controls,.cvbar) a:not(.primary):hover{text-decoration-color:currentColor}
+ .folio #copy:hover,.viewer .controls button:hover{background-color:var(--line)}
+ .fold:hover,.switcher button:hover{color:var(--fg)}
+ .cover:hover span svg{transform:translate(2px,-2px)}
+ .steps button:hover:after{opacity:.75}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tagPanels [role=tabpanel]{transition:opacity .22s ease,visibility .22s}
+ .tagPanels [aria-hidden=true]{opacity:0}
+ dialog[open]::backdrop{animation:fadeBackdrop .22s ease-out}
+ @keyframes fadeBackdrop{from{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+ .cover:hover span svg,.handle:hover{transform:none}
+ *::before,*::after{transition:none!important}
 }

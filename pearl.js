@@ -19,16 +19,16 @@ function paint(){
   const y=j/h
   const fade=smooth(y/.22)*smooth((1-y)/.24)
   for(let side=0;side<2;side++){
-   const phase=t+side*3.7
+   const phase=t+side*3.7,swirl=.54+.16*sin(phase*1.2)
    const v=side?1-y:y
    const cy=.48+.17*sin(phase*.93),cx=.135+.051*cos(phase)
    const dy=v-cy,bend=.04*sin(phase*.73+v*4)
    const light=.5+.5*cos(phase*1.3+v*5)
-   for(let i=0;i<w/2;i++){
+   for(let i=0;i<w*.48;i++){
     const x=i/w,dx=(x-cx)*2.15
     // Rotate the field around a drifting core, fading continuously at the rim.
     const q=(dx*dx+dy*dy)*10
-    const turn=(.54+.16*sin(phase*1.2))/(1+q*q)
+    const turn=swirl/(1+q*q)
     const c=(1-turn*turn)/(1+turn*turn),r=2*turn/(1+turn*turn)
     const u=(dx*c-dy*r)/2.15+cx,z=dx*r+dy*c+cy
     const d=u-.135-.13*cos(z*5.4+phase*.72)-bend
@@ -58,7 +58,7 @@ function update(){
 const resize=new ResizeObserver(()=>{
  const w=hero.clientWidth,h=hero.clientHeight
  if(!w||!h)return
- canvas.width=2*Math.round(min(280,w/3));canvas.height=Math.round(min(330,canvas.width*h/w))
+ canvas.width=2*Math.round(min(200,w/4));canvas.height=Math.round(min(240,canvas.width*h/w))
  im=ctx.createImageData(canvas.width,canvas.height)
  update()
 })

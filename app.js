@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'),article=$('article'),main=$('main'),nav=$('nav')
-let en=localStorage.locale==='en',filter=0,project,slide
+let en=localStorage.locale!=='ru',filter=0,project,slide
 const tr=(ru,eng)=>en?eng:ru
 const paths=[
 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -19,7 +19,7 @@ const featured=portfolioData.flatMap((p,i)=>p.featured?[i]:[]).slice(0,3)
 const projects=portfolioData.map(p=>[p.title,p.categories,p.description,p.translation,
  /^https:\/\/www\.behance\.net\/gallery\/[0-9]+(?:\/[a-zA-Z0-9_%.-]+)?$/.test(p.link)?p.link:''])
 const images=i=>portfolioData[i].slides.filter(name=>/^[a-z0-9_-]+\.(webp|png|jpe?g)$/i.test(name)).map(name=>typeof draft==="object"&&draft.urls[name]||name)
-const page=$('#page'),tg='https://t.me/senwatashi',mail='kostyachigintsev@yandex.ru'
+const page=$('#page'),tg='https://t.me/senwatashi',mail='konstantin.chigintcev@gmail.com'
 const order=[...featured,...projects.map((_,i)=>i).filter(i=>!featured.includes(i))]
 const skills=()=>tr(
  ['Айдентика','UI/UX-дизайн','Визуальные коммуникации','Рекламная графика','Дизайн упаковки','Инфографика'],
@@ -33,7 +33,7 @@ const all=()=>`<a class="primary" data-all href="#projects">${tr('Все про�
 const settings=()=>`<footer><button id="lang">${en?'EN':'RU'}</button><button id="theme"></button></footer>`
 const cv=()=>`<button data-cv>${tr('Резюме','Résumé')}</button>`
 function cover(i){
- return `<a class="cover" href="#project/${slugs[i]}" data-id="${i}" aria-label="${title(i)} · ${blurb(i)}">${images(i)[0]?`<img loading="lazy" src="${images(i)[0]}" alt="">`: ""}<span>${title(i)} ${icon(7)}</span></a>`
+ return `<a class="cover" href="#project/${slugs[i]}" data-id="${i}" aria-label="${title(i)} · ${blurb(i)}">${images(i)[0]?`<img loading="lazy" decoding="async" src="${images(i)[0]}" alt="">`: ""}<span>${title(i)} ${icon(7)}</span></a>`
 }
 function home(){
  const labels=tr(['Все','Айдентика и брендинг','UI/UX','Промо и соцсети','Карточки товаров','Другие проекты'],['All','Brand identity','UI/UX','Social & promo','Product listings','Other projects'])
@@ -42,7 +42,7 @@ function home(){
  <a class="send" href="${tg}" target="_blank" rel="noopener noreferrer">Telegram ${icon(7)}</a>
  <div class="sections" role="navigation" aria-label="${tr('Разделы','Navigation')}"><a data-all href="#projects">${tr('Все проекты','All projects')}</a><a href="#about">${tr('Обо мне','About')}</a><a href="#contacts">${tr('Контакты','Contact')}</a></div>${settings()}</div>
  <div id="welcome">
- <img class="portrait" src="ava.png?v=19" width="96" height="96" alt="">
+ <img class="portrait" fetchpriority="high" src="ava.png?v=19" width="96" height="96" alt="">
  <h1>${b.title}</h1>
  <p>${b.intro}</p>
  <div class="actions">${all()}${cv()}</div>
@@ -161,7 +161,7 @@ function changeGallery(index,action){
  if(action==='filter'){
   const menu=$('#categories')
   const offset=grid.getBoundingClientRect().top-$('.mast').getBoundingClientRect().bottom-menu.offsetHeight-parseFloat(getComputedStyle(menu).marginBottom)
-  if(offset<0)window.scrollBy({top:offset,behavior:'instant'})
+  if(offset<0)window.scrollBy({top:offset,behavior:'auto'})
   return
  }
  $('.workHead h2').focus({preventScroll:true})
@@ -319,7 +319,7 @@ function resume(){
  dialog.onkeydown=null;dialog.className='cv'
  const b=bios[+en]
  const groups=tr([[[0,'Реклама и графика'],[1,'Нейросети и шаблоны'],[3,'Адаптация и производство']],[[0,'Фирменный стиль'],[1,'Интернет-магазин'],[3,'Кампании и маркетплейсы'],[6,'Продукт и производство'],[8,'Видео и нейросети']],[[0,'Айдентика и реклама'],[3,'Работа с заказчиком']]],[[[0,'Advertising'],[1,'AI and templates'],[3,'Adaptation and production']],[[0,'Brand identity'],[1,'Online store'],[3,'Campaigns and marketplaces'],[6,'Product and production'],[8,'Video and AI']],[[0,'Branding and advertising'],[3,'Client work']]])
- article.innerHTML=`<div class="cvbar"><a href="cv-${en?'en':'ru'}.pdf?v=16" download="Konstantin-Chigintsev-${en?'EN':'RU'}.pdf">${icon(8)} ${tr('Скачать PDF','Download PDF')}</a></div>
+ article.innerHTML=`<div class="cvbar"><a href="cv-${en?'en':'ru'}.pdf?v=41" download="Konstantin-Chigintsev-${en?'EN':'RU'}.pdf">${icon(8)} ${tr('Скачать PDF','Download PDF')}</a></div>
  <div class="paper"><div class="person"><img src="ava.png?v=16" alt=""><div><h2>${b.title}</h2><p>${b.role}</p></div></div>
  <small>${b.meta}</small><div class="links">${write()}<a href="mailto:${mail}">${mail}</a></div>
  <h3>${b.work}</h3>${b.jobs.map(([date,name,role,desc,items,meta],i)=>`<details><summary><small>${date}</small><strong>${name}</strong><span>${role}</span></summary>
@@ -331,6 +331,6 @@ migrate();render();sync();if(!dialog.open&&(category()>=0||location.hash==='#wor
 document.fonts.ready.then(revealCategory)
 window.addEventListener('pageshow',event=>{
  if(!event.persisted)return
- if(en!==(localStorage.locale==='en')){en=localStorage.locale==='en';render()}
+ if(en!==(localStorage.locale!=='ru')){en=localStorage.locale!=='ru';render()}
  theme();revealCategory()
 })

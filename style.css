@@ -1,7 +1,7 @@
-@font-face{font-family:Manrope;src:url(f1.ttf);font-weight:400}
-@font-face{font-family:Manrope;src:url(f2.ttf);font-weight:500}
-@font-face{font-family:Manrope;src:url(f3.ttf);font-weight:600}
-@font-face{font-family:Manrope;src:url(f4.ttf);font-weight:700}
+@font-face{font-family:Manrope;font-display:swap;src:url(f1.ttf);font-weight:400}
+@font-face{font-family:Manrope;font-display:swap;src:url(f2.ttf);font-weight:500}
+@font-face{font-family:Manrope;font-display:swap;src:url(f3.ttf);font-weight:600}
+@font-face{font-family:Manrope;font-display:swap;src:url(f4.ttf);font-weight:700}
 *{box-sizing:border-box}
 :root{--bg:#f3f3f3;--fg:#171717;--muted:#6b6b6b;--fill:#ffffff85;--edge:#fffd;--sheet:#f9f9f9;--space:clamp(10px,.9vw,18px);--side:clamp(324px,24vw,380px)}
 .dark{--bg:#131313;--fg:#fafafa;--muted:#b8b8b8;--fill:#ffffff12;--edge:#ffffff26;--sheet:#252525;color-scheme:dark}
